@@ -655,7 +655,7 @@ Every choice that shaped the project, and every time the plan changed.
 - **Shortcomings:** nothing now shows the tool running live. The old video can still be found in the repository's history.
 
 ### 59. Explain the project in a slide deck
-- **Decision:** 15 slides tell the story in order: the problem, the tool, the test, the result, why it fell short, the fixes, the limits and the next steps. It has speaker notes.
+- **Decision:** 14 slides tell the story in order: the problem, the tool, the test, the result, why it fell short, the fixes and the next steps. It has speaker notes.
 - **Why:** the owner asked for a business deck. A deck can be presented in an interview and read alone.
 - **Why these slides:** the missed target gets a slide of its own. The failed fix and the wrong refusal are shown, because they say more about the work than the successes do.
 - **How the facts were kept right:** the example and both refusals are shortened from the saved runs in `docs/examples/`. Charts use the published scores.
@@ -664,7 +664,8 @@ Every choice that shaped the project, and every time the plan changed.
   - *A live demo in the deck.* The models run only on the owner's computer.
   - *Lead with what worked.* The score is below target, and hiding that would undo the point of the project.
 - **Caught while checking:** one line said the four rules above the key rule mattered less. Nobody has judged that, so it now says only that the key rule came fifth.
-- **Shortcomings:** its numbers are typed in, so a new score means editing slides by hand. It repeats the README and results page. The public copy is a PDF, so it has no animation or speaker notes, and it must be made again after any edit to the slides.
+- **Changed after review:** the owner removed a slide listing what the project cannot claim, and the closing note on who did what. Both are still in the README.
+- **Shortcomings:** its numbers are typed in, so a new score means editing slides by hand. It repeats the README and results page. Read alone, it does not say that no expert has checked the answer key. It only lists that check as a next step. The public copy is a PDF, so it has no animation or speaker notes, and it must be made again after any edit to the slides.
 
 ## Open questions
 

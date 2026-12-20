@@ -96,7 +96,7 @@ def build(d, repo):
 <p class="kicker">Compliance Pre-Read for Product Managers</p>
 <h1>The best model found <span class="hero">{100 * best / n:.0f}%</span> of the rules. The target was 80%.</h1>
 <p class="lead">A product manager describes a banking feature. The tool lists the Indian regulations that probably apply, with exact paragraphs, and the questions compliance may ask. It never says whether a feature is allowed. This page shows how well it works, and why it falls short.</p>
-<p><a href="Compliance-Pre-Read-deck.pdf">Read the 15-slide deck (PDF)</a></p>
+<p><a href="Compliance-Pre-Read-deck.pdf">Read the slide deck (PDF)</a></p>
 </header>
 <section><h2>The smallest model added nothing to plain search</h2>
 <p>The 3B model found {L['3b']['found']} rules. Taking the same number of top search results, with no model, found {plain['3b']}. The 8B was slightly ahead, {L['8b']['found']} against {plain['8b']}. The 14B was well ahead, {best} against {plain['14b']}.</p>
