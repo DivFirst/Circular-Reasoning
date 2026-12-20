@@ -1,0 +1,67 @@
+> If a client already passed identity checks at our partner bank abroad, skip ours and open the account straight away.
+
+PROVISIONS THAT PROBABLY APPLY
+
+1. RBI/DOR/2025-26/169, paragraph 49(2) (continued)
+   This provision allows FPIs from certain jurisdictions to use a Power of Attorney instead of a Board Resolution for opening bank accounts, touching on the use of alternative documents for identity verification.
+   "FPIs from certain jurisdictions where the practice of passing Board Resolution for the purpose of opening bank accounts etc. is not in vogue, may submit ‘Power of Attorney granted to Global Custodian/Local Custodian in lieu of Board Resolution’"
+
+2. RBI/DOR/2025-26/169, paragraph 49(2)
+   This provision states that a Power of Attorney mentioning the address is acceptable as proof of address, relevant to the use of alternative documents for identity verification.
+   "Proof of Address | Mandatory (Power of Attorney {PoA} mentioning the address is acceptable as address proof)"
+
+3. RBI/DOR/2025-26/169, paragraph 44
+   This provision outlines enhanced due diligence measures for non-face-to-face customer onboarding, which may include verifying identity through digital channels or other non-digital means.
+   "The bank shall undertake the following EDD measures for non-face-to-face customer onboarding (other than customer onboarding in terms of paragraph 25):"
+
+4. RBI/DOR/2025-26/169, paragraph 65(10)
+   This provision requires banks to seek or retrieve KYC identifiers and proceed to obtain KYC records online, relevant to the process of verifying identity through existing records.
+   "the bank shall seek the KYC Identifier from the customer or retrieve the KYC Identifier, if available, from the CKYCR and proceed to obtain KYC records online by using such KYC Identifier"
+
+5. RBI/DOR/2025-26/169, paragraph 22
+   This provision allows banks to rely on customer due diligence done by a third party, subject to certain conditions, which may be relevant to the feature's reliance on identity checks from partner banks.
+   "The bank, shall at its option, rely on customer due diligence done by a third party, subject to the following conditions:"
+
+6. RBI/DOR/2025-26/169, paragraph 44(3) to 44(6)
+   This provision requires banks to obtain and verify PAN from the customer, which may be part of the identity verification process.
+   "The bank shall obtain PAN from the customer and the PAN shall be verified from the verification facility of the issuing authority."
+
+MAY APPLY, DEPENDING ON DETAILS
+
+7. RBI/DOR/2025-26/169, paragraph 65(10)(iv)
+   This provision allows banks to verify identity or address as necessary, which may be relevant to the feature's reliance on identity checks from partner banks.
+   "the bank considers it necessary in order to verify the identity or address (including current address) of the customer, or to perform enhanced due diligence or to build an appropriate risk profile of the customer."
+
+8. RBI/DOR/2025-26/169, paragraph 46
+   This provision allows banks to rely on customer due diligence done by an intermediary, provided certain conditions are met, which may be relevant to the feature's reliance on identity checks from partner banks.
+   "The bank shall, at their discretion, rely on the 'customer due diligence' (CDD) done by an intermediary, provided that the intermediary is a regulated and supervised entity and has adequate systems in place to comply with the KYC requirements of the customers."
+
+WHAT COMPLIANCE WILL PROBABLY PROBE
+
+ - How does the feature ensure that the partner bank abroad is regulated and supervised and has adequate systems in place to comply with KYC requirements?
+   [RBI/DOR/2025-26/169, paragraph 22; RBI/DOR/2025-26/169, paragraph 46]
+ - What measures are in place to verify the identity and address of the customer if the partner bank's records are incomplete or outdated?
+   [RBI/DOR/2025-26/169, paragraph 65(10); RBI/DOR/2025-26/169, paragraph 65(10)(iv)]
+ - How does the feature handle situations where the partner bank's identity checks do not meet the current applicable KYC norms?
+   [RBI/DOR/2025-26/169, paragraph 65(10); RBI/DOR/2025-26/169, paragraph 65(10)(iv)]
+ - What steps are taken to ensure that the partner bank's identity checks are reliable and up-to-date?
+   [RBI/DOR/2025-26/169, paragraph 22; RBI/DOR/2025-26/169, paragraph 46]
+
+QUESTIONS TO TAKE TO COMPLIANCE
+
+ - How does the feature ensure that the partner bank's identity checks are reliable and up-to-date?
+   [RBI/DOR/2025-26/169, paragraph 65(10); RBI/DOR/2025-26/169, paragraph 22; RBI/DOR/2025-26/169, paragraph 65(10)(iv); RBI/DOR/2025-26/169, paragraph 46]
+ - What measures are in place to verify the identity and address of the customer if the partner bank's records are incomplete or outdated?
+   [RBI/DOR/2025-26/169, paragraph 65(10); RBI/DOR/2025-26/169, paragraph 65(10)(iv)]
+ - How does the feature handle situations where the partner bank's identity checks do not meet the current applicable KYC norms?
+   [RBI/DOR/2025-26/169, paragraph 65(10); RBI/DOR/2025-26/169, paragraph 65(10)(iv)]
+
+NOT COVERED BY THE SOURCES FOUND
+
+ - The feature does not specify how it ensures that the partner bank is regulated and supervised and has adequate systems in place to comply with KYC requirements.
+ - The feature does not specify how it verifies the identity and address of the customer if the partner bank's records are incomplete or outdated.
+ - The feature does not specify how it handles situations where the partner bank's identity checks do not meet the current applicable KYC norms.
+
+These documents never cover: the Act itself, which decides who counts as resident; data protection law; rules on buying property; the scheme for residents sending money abroad; tax rules; general rules on IT outsourcing, complaints and payment security.
+
+Model qwen2.5:14b-instruct-q4_K_M. Sources retrieved 2026-12-19. This is preparation for a compliance review, not a compliance decision. It can miss rules.

@@ -1,0 +1,11 @@
+> Add a 'Delete my data' button for NRI clients who have closed their accounts, so we can meet privacy requests quickly.
+
+NOT COVERED
+Nothing in the corpus is a good match for this feature, so there is no pre-read.
+That does not mean no rules apply. Ask compliance which ones do.
+
+The closest paragraphs, which may not matter:
+ - RBI/DOR/2025-26/169, paragraph 63
+ - RBI/DOR/2025-26/169, paragraph 23(6)
+
+These documents never cover: the Act itself, which decides who counts as resident; data protection law; rules on buying property; the scheme for residents sending money abroad; tax rules; general rules on IT outsourcing, complaints and payment security.

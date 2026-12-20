@@ -8,5 +8,5 @@ course-notes/
 # Local environment, models and generated files
 .venv/
 __pycache__/
-index/
-runs/
+/index/
+/runs/
