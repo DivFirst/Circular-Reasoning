@@ -25,7 +25,7 @@ What went wrong in the first scored run, and how we know. Layers follow the RAG 
 - **Request:** a "Delete my data" button for closed accounts.
 - **What happened:** the rule on keeping records for five years was number 11 of 20. The 14B model listed it. The 3B listed sources 1 to 8 in order and stopped.
 - **Test:** with only five sources, the 3B and the 8B both listed it.
-- **Across all cases:** the 3B copied the top search results in order in 20 of 32 answers. Taking the same number of results with no model finds exactly as many core rules, 24 of 52. The 14B finds 31, against 20 for the same number of plain results.
+- **Across all cases:** the 3B copied the top search results in order in 20 of 32 answers. Taking the same number of results with no language model finds exactly as many core rules, 24 of 52. The 14B finds 31, against 20 for the same number of plain results.
 - **Caution:** the 3B also listed 9 of 32 unrelated paragraphs in a list of five, so part of its recovery is listing almost anything.
 - **Fix to try:** use the 14B model, with a shorter and better ordered list.
 

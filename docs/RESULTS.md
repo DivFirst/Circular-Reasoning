@@ -32,7 +32,7 @@ No compliance expert has checked the answer key.
 |  | 3b | 8b | 14b |
 |---|---|---|---|
 | Core rules listed by the model | 46% (24 of 52, 33 to 59%) | 46% (24 of 52, 33 to 59%) | 60% (31 of 52, 46 to 72%) |
-| Same number of top search results, no model | 46% (24 of 52, 33 to 59%) | 40% (21 of 52, 28 to 54%) | 38% (20 of 52, 26 to 52%) |
+| Same number of top search results, no language model | 46% (24 of 52, 33 to 59%) | 40% (21 of 52, 28 to 54%) | 38% (20 of 52, 26 to 52%) |
 | Answers that only copy the top results in order | 20 of 32 | 7 of 32 | 5 of 32 |
 
 ### Where core rules were lost

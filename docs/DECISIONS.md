@@ -56,7 +56,7 @@ Every choice that shaped the project, and every time the plan changed.
 | 44 | The owner labels 30 short items to check the judge | Build, changed the plan | Done |
 | 45 | Keep the first result as official, with two corrections beside it | Build | Done |
 | 46 | Do not use the judge's support scores to compare models | Build, changed the plan | Done |
-| 47 | Compare every model with no model at all | Build | Done |
+| 47 | Compare every model with no language model at all | Build | Done |
 | 48 | Prove each failure's cause with a test | Build | Done |
 | 49 | Write a second test set before building any fix | Build, changed the plan | Done, approved and locked |
 | 50 | Let code choose the rules and the model explain them | Build, changed the plan | Done |
@@ -69,6 +69,7 @@ Every choice that shaped the project, and every time the plan changed.
 | 57 | Measure and publish how much answers change between sessions | Build | Done |
 | 58 | Remove the demo video | Owner asked for it | Done |
 | 59 | Explain the project in a slide deck | Owner asked for it | Done |
+| 60 | Say "no language model", not "no AI", about plain search | Wording fix | Done |
 
 ## Product
 
@@ -542,8 +543,8 @@ Every choice that shaped the project, and every time the plan changed.
   - *Ask the owner to relabel.* It would turn the human check into a copy of the judge.
 - **Shortcomings:** one labeller and 30 items. The judge's count of questions raised has no human check at all, so the 14B model's lead there is unproven. The reading of the disagreements was done by the AI that built the tool.
 
-### 47. Compare every model with no model at all
-- **Decision:** the report now shows how many core rules you would find by taking the same number of top search results, with no model.
+### 47. Compare every model with no language model at all
+- **Decision:** the report now shows how many core rules you would find by taking the same number of top search results, with no language model.
 - **Why:** the 3B listed the top results in order in 20 of 32 answers. Its 24 of 52 looked like skill, but plain search also gives 24. The 8B beats plain search by 3 rules and the 14B by 11.
 - **What it changes:** it is the strongest reason so far for the 14B model. The 3B is not worth running for this job.
 - **Alternatives rejected:**
@@ -666,6 +667,14 @@ Every choice that shaped the project, and every time the plan changed.
 - **Caught while checking:** one line said the four rules above the key rule mattered less. Nobody has judged that, so it now says only that the key rule came fifth.
 - **Changed after review:** the owner removed a slide listing what the project cannot claim, and the closing note on who did what. Both are still in the README.
 - **Shortcomings:** its numbers are typed in, so a new score means editing slides by hand. It repeats the README and results page. Read alone, it does not say that no expert has checked the answer key. It only lists that check as a next step. The public copy is a PDF, so it has no animation or speaker notes, and it must be made again after any edit to the slides.
+
+### 60. Say "no language model", not "no AI", about plain search
+- **Decision:** the README, results, results page, reports and slides now say plain search uses "no language model". No score changed.
+- **Why:** the old words were "no AI" in the slides, and "no AI model" or "no model" elsewhere. That was wrong. Plain search uses two small models, nomic-embed-text to match by meaning and a BGE reranker to sort the results. Neither one writes text.
+- **How it was found:** the owner asked how search could work with no model.
+- **Alternatives rejected:**
+  - *Compare with keyword search alone, which uses no AI.* That would be a different baseline. The fair question is what the language model adds to the search it is given.
+- **Shortcomings:** there is still no score for keyword search alone on the locked cases.
 
 ## Open questions
 

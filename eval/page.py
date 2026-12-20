@@ -99,7 +99,7 @@ def build(d, repo):
 <p><a href="Compliance-Pre-Read-deck.pdf">Read the slide deck (PDF)</a></p>
 </header>
 <section><h2>The smallest model added nothing to plain search</h2>
-<p>The 3B model found {L['3b']['found']} rules. Taking the same number of top search results, with no model, found {plain['3b']}. The 8B was slightly ahead, {L['8b']['found']} against {plain['8b']}. The 14B was well ahead, {best} against {plain['14b']}.</p>
+<p>The 3B model found {L['3b']['found']} rules. Taking the same number of top search results, with no language model, found {plain['3b']}. The 8B was slightly ahead, {L['8b']['found']} against {plain['8b']}. The 14B was well ahead, {best} against {plain['14b']}.</p>
 <figure><figcaption>Rules found, out of {n}, in {d['cases']} test cases</figcaption>{legend([("Model", "s1"), ("Plain search, same number of results", "s2")])}
 <div class="plot target"><span class="ref"><em>Target 80%, {need} of {n}</em></span>{models}</div>
 {data_table(["", "Model", "Plain search", "Target"], [[NAMES[m], f"{L[m]['found']} of {n}", f"{plain[m]} of {n}", f"{need} of {n}"] for m in MODELS])}</figure></section>

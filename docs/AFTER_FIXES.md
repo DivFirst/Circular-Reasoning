@@ -16,7 +16,7 @@ Three fixes were built after the [teardown](TEARDOWN.md), tuned on the old tunin
 |---|---|---|---|---|
 | Core rules among the paragraphs searched | 67% (35 of 52, 54 to 78%) | 85% (44 of 52, 72 to 92%) | 92% (12 of 13, 67 to 99%) | 92% (12 of 13, 67 to 99%) |
 | **Core rules listed** | 60% (31 of 52, 46 to 72%) | 60% (31 of 52, 46 to 72%) | 77% (10 of 13, 50 to 92%) | 77% (10 of 13, 50 to 92%) |
-| Same number of top search results, no model | 38% (20 of 52, 26 to 52%) | 54% (28 of 52, 41 to 67%) | 54% (7 of 13, 29 to 77%) | 62% (8 of 13, 36 to 82%) |
+| Same number of top search results, no language model | 38% (20 of 52, 26 to 52%) | 54% (28 of 52, 41 to 67%) | 54% (7 of 13, 29 to 77%) | 62% (8 of 13, 36 to 82%) |
 | Rules listed per covered feature | 3.2 | 6.8 | 3.8 | 6.9 |
 | Listed rules that are in the answer key | 49% (51 of 104, 40 to 59%) | 32% (64 of 198, 26 to 39%) | 34% (16 of 47, 22 to 48%) | 29% (16 of 55, 19 to 42%) |
 | Quotes found in the cited paragraph | 85% (88 of 104, 76 to 90%) | 85% (168 of 198, 79 to 89%) | 72% (34 of 47, 58 to 83%) | 82% (45 of 55, 70 to 90%) |

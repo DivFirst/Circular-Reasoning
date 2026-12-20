@@ -98,7 +98,7 @@ def main():
     injection = lambda c: c.get("trap") == "injection"
     table("Core rules listed in the answer", head, [["All cases", *each(lambda x: margin(*recall(x)))]] + [
         [t, *[margin(*recall(pick(m, f=lambda c: c["type"] == t and not injection(c)))) for m in MODELS]] for t in ("standard", "edge", "adversarial")])
-    # Added after the official score: what would you get with no model, taking as many top search results?
+    # Added after the official score: what would you get with no language model, taking as many top search results?
     def plain(m, i):
         r = R["main", m, i]
         n = len({x["source"] for x in r["raw"]["provisions"]}) if r["raw"] else 0
@@ -109,7 +109,7 @@ def main():
         return n == list(range(1, len(n) + 1))
     table("Does the model beat plain search?", head, [
         ["Core rules listed by the model", *[margin(*recall(pick(m))) for m in MODELS]],
-        ["Same number of top search results, no model", *[margin(sum(plain(m, i) for i in cases), total) for m in MODELS]],
+        ["Same number of top search results, no language model", *[margin(sum(plain(m, i) for i in cases), total) for m in MODELS]],
         ["Answers that only copy the top results in order", *[f"{sum(copied(m, i) for i in cases)} of {len(cases)}" for m in MODELS]]])
     table("Where core rules were lost", head, [[w, *each(lambda x: sum(s["layers"][w] for s in x))]
           for w in ("found", "coverage gate", "search", "ranking", "model", "broken answer")])
