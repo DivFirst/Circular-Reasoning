@@ -121,7 +121,7 @@ def build(d, repo):
 <p class="src">"{escape(d['example']['quote'])}..."</p></blockquote>
 <p class="note">Real output from a locked test case. This is the most useful of the {d['example']['of']} rules it listed. It came number {d['example']['place']}, which shows how the order still needs work.</p></section>
 <section><h2>What it cannot do</h2><ul>{"".join(f"<li>{x}</li>" for x in limits)}</ul></section>
-<section><h2>Read more</h2><ul class="links"><li><a href="video/demo.mp4">Demo video</a><span>Two and a half minutes, with captions and a computer voice</span></li>{"".join(f'<li><a href="{link(p)}">{x}</a><span>{y}</span></li>' for p, x, y in links)}</ul>
+<section><h2>Read more</h2><ul class="links">{"".join(f'<li><a href="{link(p)}">{x}</a><span>{y}</span></li>' for p, x, y in links)}</ul>
 <p class="note">Built with Claude Code. Every model in the tool ran on one desktop, at no cost. The numbers in the charts are read from the saved results.</p></section>"""
     return PAGE.replace("%%BODY%%", body)
 

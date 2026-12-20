@@ -67,7 +67,7 @@ Every choice that shaped the project, and every time the plan changed.
 | 55 | Keep CLAUDE.md out of the public repo | Build | Done |
 | 56 | Build the results page from the saved scores | Build | Done |
 | 57 | Measure and publish how much answers change between sessions | Build | Done |
-| 58 | Make the demo video with code, from real runs | Owner asked for it | Done |
+| 58 | Remove the demo video | Owner asked for it | Done |
 
 ## Product
 
@@ -644,14 +644,14 @@ Every choice that shaped the project, and every time the plan changed.
   - *Use the repeat as the score.* The first score stands.
 - **Shortcomings:** one repeat only. The exact technical cause inside Ollama was not traced. No example can be promised to repeat, so the limits section gives the real number.
 
-### 58. Make the demo video with code, from real runs
-- **Decision:** `scripts/make_video.py` builds the video. The tool's answers are exact lines from three saved runs in `docs/video/runs/`, with cuts marked. The scores come from the saved results.
-- **Why:** the owner asked for a finished video and not a script to record. Building it with code means it can be remade in seconds when a number changes.
+### 58. Remove the demo video
+- **Decision:** a short video was made with code from saved runs, then removed the same day. A slide deck replaces it.
+- **Why:** the owner did not want the video. A deck can be read at any speed, and presented in an interview.
 - **Alternatives rejected:**
-  - *Record the screen live.* Answers change between runs and take up to 37 seconds.
-  - *Use an online video or voice service.* It would cost money or send the project outside.
-- **What it shows on purpose:** a missed target, a wrong refusal and a fix that gained nothing.
-- **Shortcomings:** the voice is a built-in Windows one and sounds like it. The video says so. It shows saved output, so it is not proof of a live run. The tuning scores are typed in.
+  - *Keep both.* Two versions of one story must both be kept correct.
+  - *Record it again with a human voice.* The owner chose a deck instead.
+- **Kept:** the three real runs it showed, in `docs/examples/`.
+- **Shortcomings:** nothing now shows the tool running live. The old video can still be found in the repository's history.
 
 ## Open questions
 

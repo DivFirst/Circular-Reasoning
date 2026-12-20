@@ -4,7 +4,7 @@ A product manager describes a banking feature in plain language. The tool lists 
 
 It covers accounts in India held by clients who live abroad. This is a portfolio project about **measuring an AI product honestly**. The chatbot is the thing being measured.
 
-**[See the results as charts](https://divfirst.github.io/Circular-Reasoning/)** or **[watch the demo video](docs/video/demo.mp4)** (2 minutes 24 seconds, with captions and a computer voice).
+**[See the results as charts](https://divfirst.github.io/Circular-Reasoning/)**
 
 ## The result
 
