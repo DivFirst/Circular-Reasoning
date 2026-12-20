@@ -1,7 +1,7 @@
 """Build docs/index.html, the results page, from the saved results. Never calls a model.
 
-Usage: python eval/page.py [--repo https://github.com/OWNER/NAME]
---repo points the links at GitHub, for when the page is published. Without it they point at the files beside it.
+Usage: python eval/page.py [--repo ADDRESS]
+The links point at the GitHub repository, so they work on the published page. Use --repo "" for links to local files.
 """
 import argparse
 import json
@@ -121,7 +121,7 @@ def build(d, repo):
 <p class="src">"{escape(d['example']['quote'])}..."</p></blockquote>
 <p class="note">Real output from a locked test case. This is the most useful of the {d['example']['of']} rules it listed. It came number {d['example']['place']}, which shows how the order still needs work.</p></section>
 <section><h2>What it cannot do</h2><ul>{"".join(f"<li>{x}</li>" for x in limits)}</ul></section>
-<section><h2>Read more</h2><ul class="links">{"".join(f'<li><a href="{link(p)}">{x}</a><span>{y}</span></li>' for p, x, y in links)}</ul>
+<section><h2>Read more</h2><ul class="links"><li><a href="video/demo.mp4">Demo video</a><span>Two and a half minutes, with captions and a computer voice</span></li>{"".join(f'<li><a href="{link(p)}">{x}</a><span>{y}</span></li>' for p, x, y in links)}</ul>
 <p class="note">Built with Claude Code. Every model in the tool ran on one desktop, at no cost. The numbers in the charts are read from the saved results.</p></section>"""
     return PAGE.replace("%%BODY%%", body)
 
@@ -184,7 +184,7 @@ for(const k of['pointerleave','blur'])el.addEventListener(k,()=>tip.hidden=true)
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default="", help="GitHub address, for links on the published page")
+    ap.add_argument("--repo", default="https://github.com/DivFirst/Circular-Reasoning", help="GitHub address, for links on the published page")
     a = ap.parse_args()
     d = numbers()
     (ROOT / "docs/index.html").write_text(build(d, a.repo.rstrip("/")), encoding="utf-8", newline="\n")

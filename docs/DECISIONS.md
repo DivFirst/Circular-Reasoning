@@ -630,7 +630,7 @@ Every choice that shaped the project, and every time the plan changed.
   - *Show the judge's scores.* The judge agreed with the owner on 13 of 30, so they are not reliable.
   - *Add a live demo.* The models run only on the owner's computer.
 - **Caught while checking:** the first heading said only the largest model beat plain search. The 8B also did, 24 to 21, so the heading was changed. The example's quote ended as if the rule stopped there, when a condition follows. It now shows the cut.
-- **Shortcomings:** it repeats much of the README. The tuning scores are typed in. The links need the GitHub address before the page is published.
+- **Shortcomings:** it repeats much of the README. The tuning scores are typed in. It is published with GitHub Pages from the `docs` folder, so its links to the write-ups go to GitHub.
 
 ### 57. Measure and publish how much answers change between sessions
 - **Decision:** search and screening were repeated once on all 44 locked cases. The result is in `docs/AFTER_FIXES.md`, and the official score stands.

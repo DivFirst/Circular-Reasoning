@@ -4,7 +4,7 @@ A product manager describes a banking feature in plain language. The tool lists 
 
 It covers accounts in India held by clients who live abroad. This is a portfolio project about **measuring an AI product honestly**. The chatbot is the thing being measured.
 
-**[Watch the demo video](docs/video/demo.mp4)** (2 minutes 24 seconds, with captions and a computer voice).
+**[See the results as charts](https://divfirst.github.io/Circular-Reasoning/)** or **[watch the demo video](docs/video/demo.mp4)** (2 minutes 24 seconds, with captions and a computer voice).
 
 ## The result
 
@@ -119,7 +119,7 @@ python eval/compare.py
 
 | Page | What it answers |
 |---|---|
-| [Results page](docs/index.html) | The main results as charts. Download it or open it locally |
+| [Results page](https://divfirst.github.io/Circular-Reasoning/) | The main results as charts |
 | [Failure teardown](docs/TEARDOWN.md) | What broke, in which layer, and how we know |
 | [Before and after](docs/AFTER_FIXES.md) | Which fix worked and which did not |
 | [Decision log](docs/DECISIONS.md) | Every choice, the options rejected, and the weak points |
