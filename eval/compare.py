@@ -48,14 +48,14 @@ def main():
     none, real = (lambda c: c["coverage"] == "none"), (lambda c: c["coverage"] != "none")
 
     def plain(k):
-        """No language model: the top results of the first version's search, the same number per case."""
+        """No LLM: the top results of the first version's search, the same number per case."""
         cases, _, hits, f = D[k]
         return sum(bool(set(r["any_of"]) & {x["id"] for x in hits[i]["rerank"]["results"][:f[i]["rules"]]})
                    for i, c in cases.items() for r in c["core"])
     table("First and second version, 14B", ["", "32 cases, before", "32 cases, after", "12 new, before", "12 new, after"], [
         ["Core rules among the paragraphs searched", *[margin(total(k, "looked"), total(k, "core")) for k in cols]],
         ["**Core rules listed**", *[margin(total(k, "listed"), total(k, "core")) for k in cols]],
-        ["Same number of top search results, no language model", *[margin(plain(k), total(k, "core")) for k in cols]],
+        ["Same number of top search results, no LLM", *[margin(plain(k), total(k, "core")) for k in cols]],
         ["Rules listed per covered feature", *[f"{total(k, 'rules', real) / count(k, real):.1f}" for k in cols]],
         ["Listed rules that are in the answer key", *[margin(total(k, "known"), total(k, "rules")) for k in cols]],
         ["Quotes found in the cited paragraph", *[margin(total(k, "quotes"), total(k, "rules")) for k in cols]],

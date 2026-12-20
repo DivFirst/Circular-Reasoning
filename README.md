@@ -11,14 +11,14 @@ It covers accounts in India held by clients who live abroad. This is a portfolio
 | | Target | Result |
 |---|---|---|
 | Rules a reviewer should raise, found by the best model | 80% | **60%** (31 of 52) |
-| The same, by plain search with no language model | | 38% (20 of 52) |
+| The same, by plain search with no LLM | | 38% (20 of 52) |
 | Features outside the documents, correctly refused | all | 0 of 7 at first, **7 of 7** after a fix |
 
 It is not good enough to rely on, and the 60% did not improve after the fixes. The useful part is knowing why.
 
 ## What I learned
 
-1. **A small model can look useful and add nothing.** Llama 3.2 3B found 24 of 52 rules. Taking the top search results with no language model also found 24.
+1. **A small model can look useful and add nothing.** Llama 3.2 3B found 24 of 52 rules. Taking the top search results with no LLM also found 24.
 2. **A gain in tuning can be an illusion.** One fix raised the tuning score from 23 to 29 of 51. On locked test cases it changed nothing.
 3. **An AI judge can pass its own test and still be wrong.** It caught 11 of 12 planted errors, then agreed with me on only 13 of 30 real answers. I do not use those scores.
 4. **Finding the right rule is not enough.** Given 17 missing rules at the end of its list, the model used 5. At the top, it used 12.
