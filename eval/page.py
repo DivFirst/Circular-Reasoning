@@ -17,7 +17,7 @@ from report import MODELS, margin, score
 from run_eval import OUT, load_cases, rows
 
 NAMES = {"3b": "Llama 3.2 3B", "8b": "Llama 3.1 8B", "14b": "Qwen 2.5 14B"}
-QUOTE = "allow for a period of not more than two weeks, overdrawings in NRE savings bank accounts, up to a limit of Rs.50,000 subject to the condition that"
+EXAMPLE = ("F06", "KYC/22")     # the official answer
 
 
 def numbers():
@@ -38,7 +38,17 @@ def numbers():
         none, real = [f for f, c in got if c["coverage"] == "none"], [f for f, c in got if c["coverage"] != "none"]
         fixes[v] = {"refused": (sum(f["refused"] for f in none), len(none)), "wrong": (sum(f["refused"] for f in real), len(real)),
                     "rules": (sum(f["listed"] for f, _ in got), sum(f["core"] for f, _ in got))}
-    return {"layers": layers, "plain": plain, "total": sum(len(c["core"]) for c in cases.values()), "cases": len(cases),
+    again = json.loads((OUT / "repeat.json").read_text(encoding="utf-8"))
+    pairs = []
+    for name in ("golden", "fresh"):
+        for i, r in load(name, "after")[1].items():
+            pairs.append(({p["id"] for p in r["answer"]["provisions"]} if r["answer"] else set(), set(again[i]["listed"])))
+    lists = [a == b for a, b in pairs if a or b]
+    cs, got, _, _ = load("fresh", "after")
+    listed = got[EXAMPLE[0]]["answer"]["provisions"]
+    at = [p["id"] for p in listed].index(EXAMPLE[1])
+    example = {"ask": cs[EXAMPLE[0]]["request"], "place": at + 1, "of": len(listed), **{k: listed[at][k] for k in ("citation", "why", "quote")}}
+    return {"same": (sum(lists), len(lists)), "example": example, "layers": layers, "plain": plain, "total": sum(len(c["core"]) for c in cases.values()), "cases": len(cases),
             "place": {k: (sum(x[-1] for x in v), len(v)) for k, v in place.items()}, "fixes": fixes}
 
 
@@ -77,6 +87,7 @@ def build(d, repo):
         f"<b>It wrongly refuses some features,</b> {fa['wrong'][0]} of {fa['wrong'][1]} in testing.",
         "<b>The samples are small.</b> On 32 cases, the likely range is " + margin(best, n).split(", ")[1].rstrip(")") + " for the best model and "
         + margin(L["8b"]["found"], n).split(", ")[1].rstrip(")") + " for the two smaller ones. The ranges overlap, so the gap between them is not certain.",
+        f"<b>The list can change from run to run.</b> In a second run the totals held, but only {d['same'][0]} of {d['same'][1]} lists were identical.",
         "<b>The documents are a snapshot</b> from December 19, 2026. This is not legal advice."]
     links = [("README.md", "README", "What it is and how to run it"), ("docs/TEARDOWN.md", "Failure teardown", "What broke, and how we know"),
              ("docs/AFTER_FIXES.md", "Before and after", "Which fix worked and which did not"), ("docs/DECISIONS.md", "Decision log", "Every choice and its weak points")]
@@ -103,12 +114,12 @@ def build(d, repo):
 <p>The tool now admits when its documents do not cover a feature. The fix meant to find more rules gained nothing, even though it had looked good in tuning, where it went from 23 to 29 of 51.</p>
 <figure><figcaption>14B model, {d['cases']} original and 12 new test cases. Bars show the share of each total</figcaption><div class="plot">{panel(f"Uncovered features refused, of {fa['refused'][1]}", "refused")}{panel(f"Rules found, of {fa['rules'][1]}", "rules")}{panel(f"Covered features wrongly refused, of {fa['wrong'][1]}", "wrong")}</div>
 {data_table(["", "Before", "After"], [[x, *[f"{F[v][k][0]} of {F[v][k][1]}" for v in ("before", "after")]] for x, k in (("Uncovered features refused", "refused"), ("Rules found", "rules"), ("Covered features wrongly refused", "wrong"))])}</figure></section>
-<section><h2>What a good answer looks like</h2>
-<blockquote><p class="ask">"Let overseas customers go a little below zero in their savings account and pay it back whenever they like."</p>
-<p><b>FEMA 5(R)/2016-RB, Schedule 1, paragraph 9(e) to 9(h)</b></p>
-<p>The rule permits temporary overdrawings for up to two weeks with a limit of Rs.50,000, but the feature allows for indefinite negative balances.</p>
-<p class="src">"...{escape(QUOTE)}..."</p></blockquote>
-<p class="note">Real output, shortened, from a request used for tuning. This is one of three rules it listed. The other two were less useful.</p></section>
+<section><h2>What an answer looks like</h2>
+<blockquote><p class="ask">"{escape(d['example']['ask'])}"</p>
+<p><b>{escape(d['example']['citation'])}</b></p>
+<p>{escape(d['example']['why'])}</p>
+<p class="src">"{escape(d['example']['quote'])}..."</p></blockquote>
+<p class="note">Real output from a locked test case. This is the most useful of the {d['example']['of']} rules it listed. It came number {d['example']['place']}, which shows how the order still needs work.</p></section>
 <section><h2>What it cannot do</h2><ul>{"".join(f"<li>{x}</li>" for x in limits)}</ul></section>
 <section><h2>Read more</h2><ul class="links">{"".join(f'<li><a href="{link(p)}">{x}</a><span>{y}</span></li>' for p, x, y in links)}</ul>
 <p class="note">Built with Claude Code. Every model in the tool ran on one desktop, at no cost. The numbers in the charts are read from the saved results.</p></section>"""
@@ -175,9 +186,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="", help="GitHub address, for links on the published page")
     a = ap.parse_args()
-    plain = lambda s: " ".join(s.split())
-    if not any(QUOTE in plain(json.loads(x)["text"]) for x in (ROOT / "corpus/chunks.jsonl").read_text(encoding="utf-8").splitlines()):
-        raise SystemExit("the example's quote is not in the corpus")
     d = numbers()
     (ROOT / "docs/index.html").write_text(build(d, a.repo.rstrip("/")), encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in d.items()}, indent=1))

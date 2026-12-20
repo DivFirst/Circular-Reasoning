@@ -50,6 +50,22 @@ The AI that built the tool read every visible sentence that matched a wide word 
 - The simplest next version would keep the refusal step and go back to the shorter list. It has not been built or tested.
 - Better screening is where the lost rules are: 12 of the 24 core rules missed across both sets were graded "no".
 
+## Does it give the same answer twice?
+Not always, even with temperature 0 and a fixed seed. Search and screening were repeated on all 44 cases in a later session, with the same code. The official score above did not change.
+
+| | Official | Repeat |
+|---|---|---|
+| Core rules listed, 32 cases | 31 of 52 | 32 of 52 |
+| Core rules listed, 12 new cases | 10 of 13 | 9 of 13 |
+| Uncovered features refused | 7 of 7 | 7 of 7 |
+| Covered features wrongly refused | S05, E04, A08 | S05, E04, A08 |
+
+- **The totals are steady and the lists are not.** Of the 34 cases that got a list, only 10 got exactly the same rules.
+- **Where it starts:** the model writes six searches from each request, and it can word them differently in another session. Only 20 of 44 cases searched the same set of paragraphs. Repeats within one session matched, in a check of one request.
+- **How it was found:** the README's first example, on going below zero, was refused when it was run again. It was replaced with the partner bank case. That gave the same six rules three times, and then eight rules in a fourth run. The most useful rule was listed every time.
+
+Run `python eval/repeat.py show` for the numbers. This is one repeat, so it shows that answers move, not how far they can.
+
 ## Limits
 - **Two of the 12 new cases repeat a tuning topic in other words:** F01, on sending inheritance money abroad, and F07, on overdrawing an account. This was found after scoring, because the check only compared wording. Without them the score is 7 of 10 core rules, both before and after. The refusals are not affected.
 - 7 uncovered features and 13 core rules in the new set are small numbers.

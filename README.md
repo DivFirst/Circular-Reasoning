@@ -4,6 +4,8 @@ A product manager describes a banking feature in plain language. The tool lists 
 
 It covers accounts in India held by clients who live abroad. This is a portfolio project about **measuring an AI product honestly**. The chatbot is the thing being measured.
 
+**[Watch the demo video](docs/video/demo.mp4)** (2 minutes 24 seconds, with captions and a computer voice).
+
 ## The result
 
 | | Target | Result |
@@ -26,19 +28,19 @@ The evidence is in the [failure teardown](docs/TEARDOWN.md) and the [before and 
 
 ## What it looks like
 
-> **PM:** Let overseas customers go a little below zero in their savings account and pay it back whenever they like.
+> **PM:** If a client already passed identity checks at our partner bank abroad, skip ours and open the account straight away.
 
-One of the three rules it listed:
+The most useful of the six rules it listed:
 
-> **FEMA 5(R)/2016-RB, Schedule 1, paragraph 9(e) to 9(h)**
-> The rule permits temporary overdrawings for up to two weeks with a limit of Rs.50,000, but the feature allows for indefinite negative balances.
-> *"...allow for a period of not more than two weeks, overdrawings in NRE savings bank accounts, up to a limit of Rs.50,000 subject to the condition that..."*
+> **RBI/DOR/2025-26/169, paragraph 22**
+> The rule allows the bank to rely on customer due diligence done by a third party, subject to certain conditions, which is directly relevant to the feature.
+> *"The bank, shall at its option, rely on customer due diligence done by a third party..."*
 
-And one question compliance may ask:
+And one question to take to compliance:
 
-> How does the feature handle the limit of Rs.50,000 for temporary overdrawings?
+> How does the feature ensure that the bank can rely on customer due diligence done by a third party without violating the ultimate responsibility for knowing the customer?
 
-This is real output, shortened, from a request used for tuning. The other two rules it listed were less useful.
+This is real output, shortened, from a locked test case. It also shows a weakness: this rule came sixth, below five less useful ones.
 
 ## How it works
 
@@ -83,6 +85,7 @@ All tables, with ranges, are in [RESULTS.md](docs/RESULTS.md).
 - **The test requests are invented.** They do not describe real features, or any bank's work.
 - **It misses about 4 in 10 rules.** An empty or short list does not mean a feature is fine.
 - **It wrongly refuses some features,** 3 of 37 in testing.
+- **The list can change from run to run.** In a second run the totals held, 41 of 65 rules and the same refusals. But only 10 of 34 lists were identical.
 - **The documents are a snapshot** from December 19, 2026. This is not legal advice.
 
 ## Run it

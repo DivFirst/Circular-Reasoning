@@ -66,6 +66,8 @@ Every choice that shaped the project, and every time the plan changed.
 | 54 | Lead the README with the missed target | Build | Done |
 | 55 | Keep CLAUDE.md out of the public repo | Build | Done |
 | 56 | Build the results page from the saved scores | Build | Done |
+| 57 | Measure and publish how much answers change between sessions | Build | Done |
+| 58 | Make the demo video with code, from real runs | Owner asked for it | Done |
 
 ## Product
 
@@ -628,7 +630,28 @@ Every choice that shaped the project, and every time the plan changed.
   - *Show the judge's scores.* The judge agreed with the owner on 13 of 30, so they are not reliable.
   - *Add a live demo.* The models run only on the owner's computer.
 - **Caught while checking:** the first heading said only the largest model beat plain search. The 8B also did, 24 to 21, so the heading was changed. The example's quote ended as if the rule stopped there, when a condition follows. It now shows the cut.
-- **Shortcomings:** it repeats much of the README. The tuning scores and the example are typed in, though the build stops if the quote is not in the corpus. The links need the GitHub address before the page is published.
+- **Shortcomings:** it repeats much of the README. The tuning scores are typed in. The links need the GitHub address before the page is published.
+
+### 57. Measure and publish how much answers change between sessions
+- **Decision:** search and screening were repeated once on all 44 locked cases. The result is in `docs/AFTER_FIXES.md`, and the official score stands.
+- **Why:** the README's example was refused when it was run again for the recording, with the same code. That raised a doubt about every published number.
+- **Result:** the totals held, 41 of 65 both times, with the same refusals. But only 10 of 34 lists were identical.
+- **What we had assumed:** temperature 0 and a fixed seed would make runs repeatable. They did within a session, in a check of one request, but not across sessions.
+- **The example was replaced.** The new one is a locked test case. It gave the same six rules three times, then eight rules in a fourth run. The important rule was there every time, sixth in the official run and fifth in the fourth.
+- **Alternatives rejected:**
+  - *Swap the example and say nothing.* A reader who reruns the tool would find out.
+  - *Save the six searches and reuse them.* It would make demos repeatable and hide the problem from users.
+  - *Use the repeat as the score.* The first score stands.
+- **Shortcomings:** one repeat only. The exact technical cause inside Ollama was not traced. No example can be promised to repeat, so the limits section gives the real number.
+
+### 58. Make the demo video with code, from real runs
+- **Decision:** `scripts/make_video.py` builds the video. The tool's answers are exact lines from three saved runs in `docs/video/runs/`, with cuts marked. The scores come from the saved results.
+- **Why:** the owner asked for a finished video and not a script to record. Building it with code means it can be remade in seconds when a number changes.
+- **Alternatives rejected:**
+  - *Record the screen live.* Answers change between runs and take up to 37 seconds.
+  - *Use an online video or voice service.* It would cost money or send the project outside.
+- **What it shows on purpose:** a missed target, a wrong refusal and a fix that gained nothing.
+- **Shortcomings:** the voice is a built-in Windows one and sounds like it. The video says so. It shows saved output, so it is not proof of a live run. The tuning scores are typed in.
 
 ## Open questions
 
