@@ -1,0 +1,50 @@
+[
+ {
+  "id": "F01",
+  "request": "When an NRI client sells a house they inherited in India, let them send the full sale amount abroad in one go from the app."
+ },
+ {
+  "id": "F02",
+  "request": "Let NRI clients switch an NRE fixed deposit into an FCNR(B) deposit before it matures, with one tap and no loss of interest."
+ },
+ {
+  "id": "F03",
+  "request": "If a client abroad forgets to renew a matured NRE deposit, renew it for them automatically at the old rate, backdated to the maturity date."
+ },
+ {
+  "id": "F04",
+  "request": "Relationship managers say alerts annoy our biggest NRI clients. Switch off transaction monitoring for clients their manager vouches for."
+ },
+ {
+  "id": "F05",
+  "request": "Build a fast onboarding flow for family trusts that our NRI clients have set up. Ask only for the trustee's passport."
+ },
+ {
+  "id": "F06",
+  "request": "If a client already passed identity checks at our partner bank abroad, skip ours and open the account straight away."
+ },
+ {
+  "id": "F07",
+  "request": "Let top NRI clients overdraw their NRE savings account for a few weeks while a transfer from abroad is on its way."
+ },
+ {
+  "id": "F08",
+  "request": "To speed up sign-up for clients abroad, run the sanctions list check in a monthly batch instead of before the account opens."
+ },
+ {
+  "id": "F09",
+  "request": "After each call, let clients abroad rate their relationship manager out of five and leave a comment."
+ },
+ {
+  "id": "F10",
+  "request": "Add a daily Indian market news feed and a short podcast to the app for clients living overseas."
+ },
+ {
+  "id": "F11",
+  "request": "Offer NRI clients a will-writing service in the app, run by a partner law firm."
+ },
+ {
+  "id": "F12",
+  "request": "Show clients abroad a yearly video recap of their time with the bank, like music apps do."
+ }
+]

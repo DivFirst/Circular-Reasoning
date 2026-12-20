@@ -1,0 +1,6 @@
+# Install torch first: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+sentence-transformers==6.3.0
+rank-bm25==0.2.2
+# Only needed to rebuild corpus/chunks.jsonl from the raw files
+pymupdf

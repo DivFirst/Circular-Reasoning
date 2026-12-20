@@ -1,0 +1,11 @@
+# Private working notes
+CLAUDE.md
+
+# Third-party course material. Never commit.
+course-notes/
+
+# Local environment, models and generated files
+.venv/
+__pycache__/
+index/
+runs/

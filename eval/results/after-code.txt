@@ -1,0 +1,3 @@
+aaa213b9ff08a8c32a429e6785ef868e6694dfc4ad52c8dab6afd6aad1846091 *scripts/search.py
+725daeb6c1555204508c816297dbc9e83511dbe49e1302fc40f9e385ac3164a3 *scripts/preread.py
+d06c832a8ea0c22baf79e6b3936c97bd331e7ade2545964ecb6c6dcfc4bbb5e4 *eval/compare.py

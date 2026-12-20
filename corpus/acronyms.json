@@ -1,0 +1,22 @@
+{
+ "V-CIP": "Video based Customer Identification Process",
+ "CDD": "Customer Due Diligence",
+ "EDD": "Enhanced Due Diligence",
+ "CIP": "Customer Identification Procedure",
+ "KYC": "Know Your Customer",
+ "OVD": "Officially Valid Document",
+ "PEP": "Politically Exposed Person",
+ "STR": "Suspicious Transaction Report",
+ "CKYCR": "Central KYC Records Registry",
+ "UCIC": "Unique Customer Identification Code",
+ "BC": "Business Correspondent",
+ "NRI": "Non-Resident Indian",
+ "PIO": "Person of Indian Origin",
+ "NRE": "Non-Resident External",
+ "NRO": "Non-Resident Ordinary",
+ "FCNR": "Foreign Currency Non-Resident",
+ "SNRR": "Special Non-Resident Rupee",
+ "RFC": "Resident Foreign Currency",
+ "ARR": "Alternative Reference Rate",
+ "IFSC": "International Financial Services Centre"
+}

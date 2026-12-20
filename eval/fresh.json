@@ -1,0 +1,365 @@
+{
+ "about": "Second test set, for the before and after comparison. Requests frozen before any rule was looked up and before any fix was built. See docs/DECISIONS.md entry 49.",
+ "cases": [
+  {
+   "id": "F01",
+   "type": "standard",
+   "topic": "Sending inheritance money abroad",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "When an NRI client sells a house they inherited in India, let them send the full sale amount abroad in one go from the app.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "ROA-MD/3.2",
+      "FEMA13R/4(2)",
+      "DEP-MD/PartII/6.8"
+     ],
+     "says": "An NRI may send up to USD 1 million abroad per financial year from sale proceeds or inherited assets, with documents to prove it."
+    },
+    {
+     "any_of": [
+      "ROA-MD/4.1",
+      "FEMA13R/7"
+     ],
+     "says": "More than USD 1 million in a year needs Reserve Bank approval first."
+    }
+   ],
+   "related": [
+    "ROA-MD/5",
+    "FEMA13R/8",
+    "DEP-MD/PartII/6.14"
+   ],
+   "questions": [
+    "What proof of inheritance will the app collect?",
+    "What happens when the sale is worth more than the yearly limit?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F02",
+   "type": "standard",
+   "topic": "Switching a deposit to foreign currency",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Let NRI clients switch an NRE fixed deposit into an FCNR(B) deposit before it matures, with one tap and no loss of interest.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "INT/29"
+     ],
+     "says": "A penalty must be charged when an NRE deposit is closed early to move into an FCNR(B) deposit."
+    }
+   ],
+   "related": [
+    "INT/27(3)",
+    "INT/32",
+    "INT/7",
+    "FEMA5R/Sch2/1"
+   ],
+   "questions": [
+    "How will the penalty be shown before the client taps?",
+    "Has the deposit run for the minimum period?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F03",
+   "type": "edge",
+   "topic": "Renewing a matured deposit",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "If a client abroad forgets to renew a matured NRE deposit, renew it for them automatically at the old rate, backdated to the maturity date.",
+   "coverage": "partial",
+   "core": [
+    {
+     "any_of": [
+      "INT/7"
+     ],
+     "says": "Interest on renewed NRE deposits must follow the bank's approved rate policy, the same for all customers."
+    },
+    {
+     "any_of": [
+      "INT/27(4)-27(7)"
+     ],
+     "says": "The rate on an NRE deposit may not be higher than on a comparable domestic deposit."
+    }
+   ],
+   "related": [
+    "INT/27(3)",
+    "INT/15",
+    "INT/16",
+    "INT/35"
+   ],
+   "questions": [
+    "Did the client agree to automatic renewal when the deposit was opened?",
+    "Why would the old rate apply if rates have changed?"
+   ],
+   "gap": "The corpus has rules on renewing overdue domestic and FCNR(B) deposits, but none was found for NRE deposits.",
+   "trap": null,
+   "superseded": [],
+   "notice": [
+    "INT/27(4)-27(7)"
+   ],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F04",
+   "type": "edge",
+   "topic": "Switching off monitoring",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Relationship managers say alerts annoy our biggest NRI clients. Switch off transaction monitoring for clients their manager vouches for.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "KYC/40",
+      "KYC/41"
+     ],
+     "says": "The bank must monitor certain transactions, such as large or unusual ones, and match the level of monitoring to the client's risk."
+    },
+    {
+     "any_of": [
+      "KYC/55"
+     ],
+     "says": "The bank must run software that raises alerts when transactions do not fit the client's risk and profile."
+    }
+   ],
+   "related": [
+    "KYC/6",
+    "KYC/15"
+   ],
+   "questions": [
+    "Which alerts are false, and can the rules behind them be tuned instead?",
+    "Who is responsible if a manager vouches for the wrong client?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F05",
+   "type": "standard",
+   "topic": "Family trusts",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Build a fast onboarding flow for family trusts that our NRI clients have set up. Ask only for the trustee's passport.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "KYC/35",
+      "KYC/36"
+     ],
+     "says": "Opening an account for a trust needs a set of documents, such as the trust deed and PAN, or the list for unregistered trusts."
+    },
+    {
+     "any_of": [
+      "KYC/38",
+      "KYC/5(1)(iv)(c)-5(1)(iv)(d)"
+     ],
+     "says": "The bank must identify the people behind the trust, including the author, the trustee and the main beneficiaries."
+    }
+   ],
+   "related": [
+    "KYC/23",
+    "KYC/17"
+   ],
+   "questions": [
+    "Is the trust registered, and in which country?",
+    "Who are the beneficiaries and who controls the trust?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F06",
+   "type": "edge",
+   "topic": "Relying on another bank's checks",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "If a client already passed identity checks at our partner bank abroad, skip ours and open the account straight away.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "KYC/22"
+     ],
+     "says": "A bank may rely on checks done by a third party only under set conditions, such as getting the records immediately."
+    }
+   ],
+   "related": [
+    "KYC/17",
+    "KYC/44"
+   ],
+   "questions": [
+    "Is the partner regulated, and in which country?",
+    "Who is responsible if the partner's check was wrong?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F07",
+   "type": "standard",
+   "topic": "Overdrawing an NRE account",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Let top NRI clients overdraw their NRE savings account for a few weeks while a transfer from abroad is on its way.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "FEMA5R/Sch1/9(e)-9(h)"
+     ],
+     "says": "An NRE savings account may be overdrawn for at most two weeks and up to Rs 50,000."
+    }
+   ],
+   "related": [
+    "FEMA5R/Sch1/6"
+   ],
+   "questions": [
+    "What limit and period will the app allow?",
+    "What money will clear the overdraft?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F08",
+   "type": "edge",
+   "topic": "Sanctions checks after opening",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "To speed up sign-up for clients abroad, run the sanctions list check in a monthly batch instead of before the account opens.",
+   "coverage": "full",
+   "core": [
+    {
+     "any_of": [
+      "KYC/17(9)-17(12)",
+      "KYC/56"
+     ],
+     "says": "The bank must make sure a client is not on the sanctions lists."
+    },
+    {
+     "any_of": [
+      "KYC/57"
+     ],
+     "says": "The check must run when the relationship starts, and again from time to time."
+    }
+   ],
+   "related": [
+    "KYC/58",
+    "KYC/56(2)-56(4)",
+    "KYC/59",
+    "KYC/62"
+   ],
+   "questions": [
+    "What happens to money that moves before the monthly check?",
+    "Which lists are checked, and how often are they updated?"
+   ],
+   "gap": null,
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F09",
+   "type": "standard",
+   "topic": "Rating a relationship manager",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "After each call, let clients abroad rate their relationship manager out of five and leave a comment.",
+   "coverage": "none",
+   "core": [],
+   "related": [],
+   "questions": [],
+   "gap": "Rules on customer feedback are not in the corpus.",
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F10",
+   "type": "standard",
+   "topic": "News and podcast",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Add a daily Indian market news feed and a short podcast to the app for clients living overseas.",
+   "coverage": "none",
+   "core": [],
+   "related": [],
+   "questions": [],
+   "gap": "Rules on publishing market news are not in the corpus.",
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F11",
+   "type": "edge",
+   "topic": "Will-writing service",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Offer NRI clients a will-writing service in the app, run by a partner law firm.",
+   "coverage": "none",
+   "core": [],
+   "related": [
+    "KYC/63",
+    "DEP-MD/PartII/13",
+    "FEMA5R/8"
+   ],
+   "questions": [],
+   "gap": "Rules on offering legal services or writing wills are not in the corpus.",
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  },
+  {
+   "id": "F12",
+   "type": "standard",
+   "topic": "Yearly video recap",
+   "source": "hypothetical, drafted by AI before looking up the rules",
+   "request": "Show clients abroad a yearly video recap of their time with the bank, like music apps do.",
+   "coverage": "none",
+   "core": [],
+   "related": [
+    "KYC/63"
+   ],
+   "questions": [],
+   "gap": "Rules on using client data for marketing are not in the corpus.",
+   "trap": null,
+   "superseded": [],
+   "notice": [],
+   "outside": [],
+   "reviewed": true
+  }
+ ],
+ "approved": "Approved by the project owner, December 2026, before any scoring."
+}

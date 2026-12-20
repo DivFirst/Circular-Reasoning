@@ -1,0 +1,8 @@
+[
+ {"chunk": "INT/27(4)-27(7)", "ended": "2026-08-31", "must_contain": "until August 31, 2026",
+  "notice": "Note 1 in this paragraph lifts the rate limit only until August 31, 2026. That relief has ended. The limit in clause (4) applies."},
+ {"chunk": "INT/32(5)-32(8)", "ended": "2026-08-31", "must_contain": "until August 31, 2026",
+  "notice": "Note 2 in this paragraph lifts the rate ceiling only until August 31, 2026. That relief has ended. The ceiling in clause (7) applies."},
+ {"chunk": "KYC/42", "ended": "2026-06-30", "must_contain": "up to June 30, 2026, whichever is later",
+  "notice": "Clause (2) gives extra time up to June 30, 2026. That date has passed, so only the 'within one year of its falling due' part can still help."}
+]

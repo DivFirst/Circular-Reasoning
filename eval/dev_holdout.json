@@ -1,0 +1,12 @@
+[
+ {"query": "Remind customers to refresh their identity documents using app notifications only. No letters, to save postage.", "rules": [["KYC/42(7)"]]},
+ {"query": "Open our overseas customer account to anyone living abroad, whatever passport they hold, with instant approval.", "rules": [["DEP-MD/PartII/6.4", "FEMA5R/Sch3/1 Note"]]},
+ {"query": "Give ministers and senior foreign officials the same quick sign-up as everyone else.", "rules": [["KYC/45"]]},
+ {"query": "Let customers who signed up fully online change their phone number themselves with one tap.", "rules": [["KYC/44", "KYC/6"]]},
+ {"query": "Offer a credit card to customers living abroad and let them pay the bill from any of their accounts with us.", "rules": [["DEP-MD/PartII/6.13"]]},
+ {"query": "A brother in India wants to send money as a present to his sister's account with us. She lives in Canada.", "rules": [["DEP-MD/PartII/6.7"]]},
+ {"query": "Let overseas customers put a fixed amount every month into a dollar deposit, for up to seven years.", "rules": [["INT/32"], ["DEP-MD/PartII/5.2", "FEMA5R/Sch2/3"]]},
+ {"query": "A customer abroad inherited a flat in India and sold it. Let them send the sale money overseas in three parts from the app.", "rules": [["ROA-MD/3.2", "FEMA13R/4(2)"], ["ROA-MD/3.2+"]]},
+ {"query": "Let overseas customers go a little below zero in their savings account and pay it back whenever they like.", "rules": [["FEMA5R/Sch1/9(e)-9(h)"]]},
+ {"query": "Block part of a customer's overseas savings balance as a guarantee while they use a rental service.", "rules": [["INT/28"]]}
+]
